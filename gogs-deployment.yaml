@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gogs
+  namespace: project-1
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gogs
+  template:
+    metadata:
+      labels:
+        app: gogs
+    spec:
+      containers:
+      - name: gogs
+        image: gogs/gogs
+        resources:
+          requests:
+            cpu: "700m"
+            memory: "700Mi"
+          limits:
+            cpu: "1"
+            memory: "1Gi"
+        volumeMounts:
+        - name: gogs-storage
+          mountPath: /data
+      volumes:
+      - name: gogs-storage
+        persistentVolumeClaim:
+          claimName: gogs-pvc
